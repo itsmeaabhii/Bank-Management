@@ -1,149 +1,108 @@
-# Commands — National Bank Management UI
+# Angular UI CLI & Terminal Commands Reference
 
-All commands are run from inside the project folder:
-
-```
-cd "/Users/abhishek/Desktop/bankManagment /bank-management-ui"
-```
-
-> **Note:** Node.js is installed at `/usr/local/bin/` on this machine.
-> Always prefix commands with `PATH="/usr/local/bin:$PATH"` if your terminal
-> can't find `npm` or `ng` by default.
+This document provides a comprehensive command reference for building, running, testing, and troubleshooting the **National Bank Management UI**.
 
 ---
 
-## 1. Install Dependencies
+## 1. Running the Application
 
-Run this **once** after cloning or downloading the project to install all required packages.
-
+### Development Server (with Backend Proxy)
 ```bash
-PATH="/usr/local/bin:$PATH" npm install
+npm start
 ```
+*Equivalent to `ng serve --proxy-config proxy.conf.json`.*
+- Starts the development server at **`http://localhost:4200`**.
+- Proxies all `/api/*` requests to the Spring Boot backend (`http://localhost:8080`).
 
-This installs everything listed in `package.json` into the `node_modules/` folder.  
-Do NOT commit `node_modules/` to Git — it's already in `.gitignore`.
-
----
-
-## 2. Start Development Server
-
-Starts the app locally on `http://localhost:4200` with **live reload**.  
-Any file you save is instantly reflected in the browser — no restart needed.
-
+### Development Server on a Custom Port
 ```bash
-PATH="/usr/local/bin:$PATH" npm start
-```
-
-Or equivalently:
-
-```bash
-PATH="/usr/local/bin:$PATH" npx ng serve
-```
-
-- App runs at: **http://localhost:4200**
-- The backend (Spring Boot) must be running at **http://localhost:8080** for API calls to work.
-- Press `Ctrl + C` in the terminal to stop the server.
-
----
-
-## 3. Build for Production
-
-Compiles and bundles the app into optimized static files.  
-Output is placed in the `dist/bank-management-ui/` folder.
-
-```bash
-PATH="/usr/local/bin:$PATH" npm run build
-```
-
-The `dist/` folder can then be deployed to any web server (Apache, Nginx, etc.)  
-or provided to the backend team to serve as static files from Spring Boot.
-
----
-
-## 4. Build and Watch (Dev Build)
-
-Runs a build that automatically rebuilds whenever a file changes.  
-Useful when you want to test the built output locally without the dev server.
-
-```bash
-PATH="/usr/local/bin:$PATH" npx ng build --watch
+npx ng serve --port 4300 --proxy-config proxy.conf.json
 ```
 
 ---
 
-## 5. Check Angular Version
+## 2. Building for Production
 
-Verify the installed Angular CLI and package versions.
-
+### Development Mode Build (Fast, un-minified)
 ```bash
-PATH="/usr/local/bin:$PATH" npx ng version
+npx ng build --configuration development
 ```
 
-Expected output includes:
+### Production Build (Optimized, minified)
+```bash
+npm run build
 ```
-Angular CLI: 19.2.x
-Angular:     19.2.25
+- Output directory: `dist/bank-management-ui/`
+
+---
+
+## 3. Dependency Management
+
+### Install Node Dependencies
+```bash
+npm install
+```
+
+### Audit & Security Fixes
+```bash
+npm audit
+npm audit fix
 ```
 
 ---
 
-## 6. Check Node & npm Version
+## 4. Code Generation (Angular Schematics)
 
+### Generate a Component
 ```bash
-/usr/local/bin/node --version
-# v24.x.x
+npx ng g c pages/my-feature
+```
 
-PATH="/usr/local/bin:$PATH" npm --version
-# 11.x.x
+### Generate a Service
+```bash
+npx ng g s core/services/my-service
+```
+
+### Generate a Guard
+```bash
+npx ng g guard core/guards/my-guard
 ```
 
 ---
 
-## 7. Add a New Angular Component (if needed)
+## 5. Port Management & Troubleshooting
 
-To generate a new standalone component inside the pages folder:
-
+### Check If Port 4200 (UI) is Running
 ```bash
-PATH="/usr/local/bin:$PATH" npx ng generate component pages/my-new-page --standalone --skip-tests
+lsof -i:4200
 ```
 
-To generate a new service:
-
+### Check If Port 8080 (Backend) is Running
 ```bash
-PATH="/usr/local/bin:$PATH" npx ng generate service core/services/my-new-service --skip-tests
+lsof -i:8080
+```
+
+### Kill Process on Port 4200
+```bash
+kill -9 $(lsof -t -i:4200)
+```
+
+### Kill Process on Port 8080
+```bash
+kill -9 $(lsof -t -i:8080)
+```
+
+### Kill All Active Project Ports at Once
+```bash
+kill -9 $(lsof -t -i:8080 -i:4200) 2>/dev/null || true
 ```
 
 ---
 
-## Full Startup Sequence (First Time)
+## 6. E2E Integration Test Execution
 
-Run these commands in order when setting up the project for the first time:
-
+### Run Full System Integration Test Script
 ```bash
-# Step 1 — Enter the project folder
-cd "/Users/abhishek/Desktop/bankManagment /bank-management-ui"
-
-# Step 2 — Install all packages
-PATH="/usr/local/bin:$PATH" npm install
-
-# Step 3 — Start the development server
-PATH="/usr/local/bin:$PATH" npm start
-
-# Step 4 — Open your browser
-# → http://localhost:4200
+node "../.gemini/antigravity-ide/brain/c45cec8e-c042-43ce-bf14-09624c79a79a/scratch/test_flow.js"
 ```
-
-Make sure the **Spring Boot backend** is also running on port `8080` before using the app.
-
----
-
-## Quick Reference
-
-| Task                    | Command                                              |
-|-------------------------|------------------------------------------------------|
-| Install packages        | `npm install`                                        |
-| Run dev server          | `npm start`                                          |
-| Build for production    | `npm run build`                                      |
-| Check Angular version   | `npx ng version`                                     |
-| Generate component      | `npx ng generate component pages/name --standalone` |
-| Generate service        | `npx ng generate service core/services/name`        |
+*Executes all 11 end-to-end user workflows against the Spring Boot backend.*
