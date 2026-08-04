@@ -1,0 +1,179 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">My Account</h1>
+    <p class="page-subtitle">View balance and perform banking operations</p>
+  </div>
+  <a routerLink="/transactions" class="btn btn-secondary">View All Transactions</a>
+</div>
+
+<!-- Balance Card -->
+<div class="account-balance-grid">
+  <div class="balance-card">
+    @if (loadingBalance) {
+      <div class="spinner">Loading balance…</div>
+    } @else if (balanceError) {
+      <div class="alert alert-danger">{{ balanceError }}</div>
+    } @else {
+      <div class="balance-label">Available Balance</div>
+      <div class="balance-amount">{{ balance?.balance | currency:'INR':'symbol':'1.2-2' }}</div>
+      <div class="balance-acno">Account: {{ balance?.accountNumber }}</div>
+    }
+  </div>
+
+  <!-- Operation Buttons -->
+  <div class="op-buttons">
+    <button class="btn btn-success op-btn" (click)="setOp('deposit')">⬆ Deposit</button>
+    <button class="btn btn-danger  op-btn" (click)="setOp('withdraw')">⬇ Withdraw</button>
+    <button class="btn btn-primary op-btn" (click)="setOp('transfer')">↔ Transfer</button>
+  </div>
+</div>
+
+<!-- Operation Forms -->
+@if (opSuccess) { <div class="alert alert-success">{{ opSuccess }}</div> }
+@if (opError)   { <div class="alert alert-danger">{{ opError }}</div> }
+
+@if (activeOp === 'deposit') {
+  <div class="card op-card">
+    <div class="card-header"><span class="card-title">Deposit Money</span></div>
+    <div class="card-body">
+      <form [formGroup]="depositForm" (ngSubmit)="doDeposit()" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="dep-amount">Amount (₹) <span class="required">*</span></label>
+            <input id="dep-amount" type="number" class="form-control" min="1"
+                   formControlName="amount" placeholder="Enter amount">
+            @if (depositForm.controls['amount'].invalid && depositForm.controls['amount'].touched) {
+              <span class="form-error">Amount must be ≥ ₹1.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dep-desc">Description</label>
+            <input id="dep-desc" type="text" class="form-control"
+                   formControlName="description" placeholder="Optional description">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="setOp(null)">Cancel</button>
+          <button id="deposit-submit" type="submit" class="btn btn-success" [disabled]="opLoading">
+            @if (opLoading) { Processing… } @else { Confirm Deposit }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+@if (activeOp === 'withdraw') {
+  <div class="card op-card">
+    <div class="card-header"><span class="card-title">Withdraw Money</span></div>
+    <div class="card-body">
+      <form [formGroup]="withdrawForm" (ngSubmit)="doWithdraw()" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="wdw-amount">Amount (₹) <span class="required">*</span></label>
+            <input id="wdw-amount" type="number" class="form-control" min="1"
+                   formControlName="amount" placeholder="Enter amount">
+            @if (withdrawForm.controls['amount'].invalid && withdrawForm.controls['amount'].touched) {
+              <span class="form-error">Amount must be ≥ ₹1.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wdw-desc">Description</label>
+            <input id="wdw-desc" type="text" class="form-control"
+                   formControlName="description" placeholder="Optional description">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="setOp(null)">Cancel</button>
+          <button id="withdraw-submit" type="submit" class="btn btn-danger" [disabled]="opLoading">
+            @if (opLoading) { Processing… } @else { Confirm Withdrawal }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+@if (activeOp === 'transfer') {
+  <div class="card op-card">
+    <div class="card-header"><span class="card-title">Transfer Money</span></div>
+    <div class="card-body">
+      <form [formGroup]="transferForm" (ngSubmit)="doTransfer()" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="txr-acc">Target Account Number <span class="required">*</span></label>
+          <input id="txr-acc" type="text" class="form-control"
+                 formControlName="targetAccountNumber" placeholder="Recipient account number">
+          @if (transferForm.controls['targetAccountNumber'].invalid && transferForm.controls['targetAccountNumber'].touched) {
+            <span class="form-error">Target account number is required.</span>
+          }
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="txr-amount">Amount (₹) <span class="required">*</span></label>
+            <input id="txr-amount" type="number" class="form-control" min="1"
+                   formControlName="amount" placeholder="Enter amount">
+            @if (transferForm.controls['amount'].invalid && transferForm.controls['amount'].touched) {
+              <span class="form-error">Amount must be ≥ ₹1.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="txr-desc">Description</label>
+            <input id="txr-desc" type="text" class="form-control"
+                   formControlName="description" placeholder="Optional description">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="setOp(null)">Cancel</button>
+          <button id="transfer-submit" type="submit" class="btn btn-primary" [disabled]="opLoading">
+            @if (opLoading) { Processing… } @else { Confirm Transfer }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Recent Transactions -->
+<div class="card" style="margin-top:24px;">
+  <div class="card-header">
+    <span class="card-title">Recent Transactions</span>
+    <a routerLink="/transactions" class="btn btn-secondary btn-sm">View All</a>
+  </div>
+  <div class="table-wrapper">
+    @if (loadingTxns) {
+      <div class="spinner">Loading…</div>
+    } @else if (recentTxns.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">💳</div>
+        <p>No transactions yet.</p>
+      </div>
+    } @else {
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Balance After</th>
+            <th>Description</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (txn of recentTxns; track txn.id) {
+            <tr>
+              <td>
+                <span class="badge" [ngClass]="typeClass(txn.transactionType)">
+                  {{ txn.transactionType }}
+                </span>
+              </td>
+              <td>{{ txn.amount | currency:'INR':'symbol':'1.2-2' }}</td>
+              <td><strong>{{ txn.balanceAfter | currency:'INR':'symbol':'1.2-2' }}</strong></td>
+              <td>{{ txn.description ?? '—' }}</td>
+              <td>{{ txn.transactionDate | date:'dd MMM yyyy, HH:mm' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

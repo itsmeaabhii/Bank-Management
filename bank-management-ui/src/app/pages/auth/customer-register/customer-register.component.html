@@ -1,0 +1,104 @@
+<div class="auth-page">
+  <div class="auth-banner">
+    <div class="banner-content">
+      <div class="bank-logo">🏦</div>
+      <h2>Open Your Account</h2>
+      <p>Join National Bank and enjoy secure, reliable banking from the comfort of your home.</p>
+      <ul class="banner-features">
+        <li>✔ Quick & Easy Registration</li>
+        <li>✔ Secure Online Banking Access</li>
+        <li>✔ View Transactions Anytime</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="auth-form-section">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 class="auth-title">Create Customer Account</h1>
+        <p class="auth-subtitle">Fill in your details to open your online banking account</p>
+      </div>
+
+      @if (error)   { <div class="alert alert-danger">{{ error }}</div> }
+      @if (success) { <div class="alert alert-success">{{ success }}</div> }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="cr-ssn">SSN ID <span class="required">*</span></label>
+          <input id="cr-ssn" type="text" class="form-control"
+                 [class.is-invalid]="f['ssnId'].invalid && f['ssnId'].touched"
+                 formControlName="ssnId"
+                 placeholder="Your SSN ID (e.g. SSN-001)">
+          @if (f['ssnId'].invalid && f['ssnId'].touched) {
+            <span class="form-error">SSN ID is required.</span>
+          }
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cr-first">First Name <span class="required">*</span></label>
+            <input id="cr-first" type="text" class="form-control"
+                   [class.is-invalid]="f['firstName'].invalid && f['firstName'].touched"
+                   formControlName="firstName" placeholder="First Name">
+            @if (f['firstName'].invalid && f['firstName'].touched) {
+              <span class="form-error">First name is required.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cr-last">Last Name <span class="required">*</span></label>
+            <input id="cr-last" type="text" class="form-control"
+                   [class.is-invalid]="f['lastName'].invalid && f['lastName'].touched"
+                   formControlName="lastName" placeholder="Last Name">
+            @if (f['lastName'].invalid && f['lastName'].touched) {
+              <span class="form-error">Last name is required.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cr-email">Email Address <span class="required">*</span></label>
+          <input id="cr-email" type="email" class="form-control"
+                 [class.is-invalid]="f['email'].invalid && f['email'].touched"
+                 formControlName="email" placeholder="your@email.com">
+          @if (f['email'].invalid && f['email'].touched) {
+            <span class="form-error">A valid email address is required.</span>
+          }
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cr-pass">Password <span class="required">*</span></label>
+            <input id="cr-pass" type="password" class="form-control"
+                   [class.is-invalid]="f['password'].invalid && f['password'].touched"
+                   formControlName="password" placeholder="Min. 6 characters">
+            @if (f['password'].invalid && f['password'].touched) {
+              <span class="form-error">Password must be at least 6 characters.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cr-cpass">Confirm Password <span class="required">*</span></label>
+            <input id="cr-cpass" type="password" class="form-control"
+                   [class.is-invalid]="f['confirmPassword'].touched && form.hasError('mismatch')"
+                   formControlName="confirmPassword" placeholder="Re-enter password">
+            @if (f['confirmPassword'].touched && form.hasError('mismatch')) {
+              <span class="form-error">Passwords do not match.</span>
+            }
+          </div>
+        </div>
+
+        <button id="customer-register-submit" type="submit" class="btn btn-primary btn-full" [disabled]="loading">
+          @if (loading) { Creating Account… } @else { Create Account }
+        </button>
+      </form>
+
+      <hr class="divider">
+      <p style="text-align:center; font-size:13.5px; color:var(--text-muted);">
+        Already have an account? <a routerLink="/customer/login">Sign in here</a>
+      </p>
+      <p style="text-align:center; font-size:13px; color:var(--text-muted); margin-top:6px;">
+        Bank Employee? <a routerLink="/auth/login">Employee Login →</a>
+      </p>
+    </div>
+  </div>
+</div>

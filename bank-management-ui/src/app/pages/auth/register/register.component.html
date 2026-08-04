@@ -1,0 +1,83 @@
+<div class="auth-page">
+  <div class="auth-banner">
+    <div class="banner-content">
+      <div class="bank-logo">🏦</div>
+      <h2>Employee Registration</h2>
+      <p>Create your secure employee account to access the National Bank Management Portal.</p>
+    </div>
+  </div>
+
+  <div class="auth-form-section">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 class="auth-title">Register Account</h1>
+        <p class="auth-subtitle">Fill in the details below to create your employee account</p>
+      </div>
+
+      @if (error)   { <div class="alert alert-danger">{{ error }}</div> }
+      @if (success) { <div class="alert alert-success">{{ success }}</div> }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-first">First Name <span class="required">*</span></label>
+            <input id="reg-first" type="text" class="form-control"
+                   [class.is-invalid]="firstName.invalid && firstName.touched"
+                   formControlName="firstName" placeholder="First Name">
+            @if (firstName.invalid && firstName.touched) {
+              <span class="form-error">First name is required.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-last">Last Name <span class="required">*</span></label>
+            <input id="reg-last" type="text" class="form-control"
+                   [class.is-invalid]="lastName.invalid && lastName.touched"
+                   formControlName="lastName" placeholder="Last Name">
+            @if (lastName.invalid && lastName.touched) {
+              <span class="form-error">Last name is required.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address <span class="required">*</span></label>
+          <input id="reg-email" type="email" class="form-control"
+                 [class.is-invalid]="email.invalid && email.touched"
+                 formControlName="email" placeholder="you@nationalbank.com">
+          @if (email.invalid && email.touched) {
+            <span class="form-error">A valid email is required.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-pass">Password <span class="required">*</span></label>
+          <input id="reg-pass" type="password" class="form-control"
+                 [class.is-invalid]="password.invalid && password.touched"
+                 formControlName="password" placeholder="Min. 6 characters">
+          @if (password.invalid && password.touched) {
+            <span class="form-error">Password must be at least 6 characters.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-cpass">Confirm Password <span class="required">*</span></label>
+          <input id="reg-cpass" type="password" class="form-control"
+                 [class.is-invalid]="confirmPassword.touched && form.hasError('mismatch')"
+                 formControlName="confirmPassword" placeholder="Re-enter password">
+          @if (confirmPassword.touched && form.hasError('mismatch')) {
+            <span class="form-error">Passwords do not match.</span>
+          }
+        </div>
+
+        <button id="register-submit" type="submit" class="btn btn-primary btn-full" [disabled]="loading">
+          @if (loading) { Creating Account… } @else { Create Account }
+        </button>
+      </form>
+
+      <hr class="divider">
+      <p class="text-center" style="color:var(--text-muted); font-size:13.5px; text-align:center;">
+        Already have an account? <a routerLink="/auth/login">Sign in here</a>
+      </p>
+    </div>
+  </div>
+</div>

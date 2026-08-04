@@ -1,0 +1,81 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Employee Management</h1>
+    <p class="page-subtitle">Create, view, update and delete bank employee accounts</p>
+  </div>
+  <a id="add-employee-btn" routerLink="/employees/add" class="btn btn-primary">
+    + Add Employee
+  </a>
+</div>
+
+@if (error)      { <div class="alert alert-danger">{{ error }}</div> }
+@if (successMsg) { <div class="alert alert-success">{{ successMsg }}</div> }
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">All Employees ({{ filtered.length }})</span>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input class="form-control"
+             id="employee-search"
+             type="text"
+             placeholder="Search by username or role…"
+             [value]="searchTerm"
+             (input)="search($any($event.target).value)">
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    @if (loading) {
+      <div class="spinner">Loading employees…</div>
+    } @else if (filtered.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🏷️</div>
+        <p>No employees found.</p>
+        @if (!searchTerm) {
+          <a routerLink="/employees/add" class="btn btn-primary" style="margin-top:12px;">Add First Employee</a>
+        }
+      </div>
+    } @else {
+      <table class="data-table" id="employees-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (emp of filtered; track emp.id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ emp.id }}</td>
+              <td><strong>{{ emp.username }}</strong></td>
+              <td>
+                <span class="badge"
+                      [class.badge-primary]="emp.role === 'ROLE_EMPLOYEE'"
+                      [class.badge-info]="emp.role === 'ROLE_MANAGER'">
+                  {{ emp.role | titlecase }}
+                </span>
+              </td>
+              <td>{{ emp.createdAt | date:'dd MMM yyyy, HH:mm' }}</td>
+              <td>
+                <div class="table-actions">
+                  <a class="btn btn-secondary btn-sm"
+                     [routerLink]="['/employees/edit', emp.id]"
+                     title="Edit">✎ Edit</a>
+                  <button class="btn btn-danger btn-sm"
+                          (click)="delete(emp.id!)"
+                          title="Delete">🗑 Delete</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

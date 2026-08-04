@@ -1,0 +1,52 @@
+.account-balance-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark, #1565c0) 100%);
+  border-radius: 16px;
+  padding: 32px;
+  color: white;
+  text-align: center;
+}
+
+.balance-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.balance-amount {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.balance-acno {
+  font-size: 13px;
+  opacity: 0.75;
+  font-family: monospace;
+}
+
+.op-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.op-btn {
+  min-width: 140px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.op-card {
+  margin-bottom: 16px;
+}

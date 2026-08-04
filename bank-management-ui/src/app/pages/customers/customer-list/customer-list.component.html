@@ -1,0 +1,88 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Customer Management</h1>
+    <p class="page-subtitle">Register, view, update and delete customer records</p>
+  </div>
+  <a id="add-customer-btn" routerLink="/customers/add" class="btn btn-primary">
+    + Add Customer
+  </a>
+</div>
+
+@if (error)      { <div class="alert alert-danger">{{ error }}</div> }
+@if (successMsg) { <div class="alert alert-success">{{ successMsg }}</div> }
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">All Customers ({{ filtered.length }})</span>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input class="form-control"
+             id="customer-search"
+             type="text"
+             placeholder="Search by name, email, SSN, account…"
+             [value]="searchTerm"
+             (input)="search($any($event.target).value)">
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    @if (loading) {
+      <div class="spinner">Loading customers…</div>
+    } @else if (filtered.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">👤</div>
+        <p>No customers found.</p>
+        @if (!searchTerm) {
+          <a routerLink="/customers/add" class="btn btn-primary" style="margin-top:12px;">Add First Customer</a>
+        }
+      </div>
+    } @else {
+      <table class="data-table" id="customers-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>SSN ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Account No.</th>
+            <th>Balance</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of filtered; track customer.id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ customer.ssnId }}</td>
+              <td>{{ customer.firstName }} {{ customer.lastName }}</td>
+              <td>{{ customer.email }}</td>
+              <td>{{ customer.phoneNumber }}</td>
+              <td>{{ customer.account?.accountNumber ?? '—' }}</td>
+              <td>₹{{ (customer.account?.balance ?? 0) | number:'1.2-2' }}</td>
+              <td>
+                <span class="badge"
+                      [class.badge-success]="customer.account?.accountStatus === 'ACTIVE'"
+                      [class.badge-danger]="customer.account?.accountStatus === 'SUSPENDED' || customer.account?.accountStatus === 'CLOSED'"
+                      [class.badge-warning]="customer.account?.accountStatus === 'INACTIVE'">
+                  {{ customer.account?.accountStatus ?? '—' }}
+                </span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <a class="btn btn-secondary btn-sm"
+                     [routerLink]="['/customers/edit', customer.id]"
+                     title="Edit">✎ Edit</a>
+                  <button class="btn btn-danger btn-sm"
+                          (click)="delete(customer.id!)"
+                          title="Delete">🗑 Delete</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

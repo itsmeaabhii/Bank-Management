@@ -1,0 +1,160 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Welcome, {{ username ?? 'User' }}</h1>
+    <p class="page-subtitle">
+      @if (role === 'customer') { Your account overview }
+      @else if (role === 'manager') { Branch Manager Portal — National Bank }
+      @else { Employee Portal — National Bank }
+    </p>
+  </div>
+</div>
+
+<!-- ═══ CUSTOMER DASHBOARD ═══════════════════════════════════════════════════ -->
+@if (role === 'customer') {
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">💰</div>
+      <div>
+        <div class="stat-value">{{ balance !== undefined ? (balance | currency:'INR':'symbol':'1.0-0') : '—' }}</div>
+        <div class="stat-label">Account Balance</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon gold">💳</div>
+      <div>
+        <div class="stat-value">{{ recentTxns.length }}</div>
+        <div class="stat-label">Recent Transactions</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">₹</div>
+      <div>
+        <div class="stat-value">{{ totalTxnAmount | currency:'INR':'symbol':'1.0-0' }}</div>
+        <div class="stat-label">Total Volume</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Quick Actions</span></div>
+      <div class="card-body">
+        <div class="quick-actions">
+          <a routerLink="/account" class="action-item">
+            <span class="action-icon">🏦</span><span>My Account</span>
+          </a>
+          <a routerLink="/transactions" class="action-item">
+            <span class="action-icon">📋</span><span>Transactions</span>
+          </a>
+          <a routerLink="/my-loans" class="action-item">
+            <span class="action-icon">🏛️</span><span>My Loans</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Recent Transactions</span>
+        <a routerLink="/transactions" class="view-all-link">View All →</a>
+      </div>
+      <div class="card-body" style="padding:0;">
+        @if (loading) {
+          <div class="spinner">Loading…</div>
+        } @else if (recentTxns.length === 0) {
+          <div class="empty-state">
+            <div class="empty-icon">📋</div><p>No transactions yet</p>
+          </div>
+        } @else {
+          <table class="data-table">
+            <thead>
+              <tr><th>Type</th><th>Amount</th><th>Balance After</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              @for (txn of recentTxns; track txn.id) {
+                <tr>
+                  <td><span class="badge badge-info">{{ txn.transactionType }}</span></td>
+                  <td>{{ txn.amount | currency:'INR':'symbol':'1.2-2' }}</td>
+                  <td><strong>{{ txn.balanceAfter | currency:'INR':'symbol':'1.2-2' }}</strong></td>
+                  <td>{{ txn.transactionDate | date:'dd MMM yyyy' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ═══ EMPLOYEE DASHBOARD ════════════════════════════════════════════════════ -->
+@if (role === 'employee') {
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">👤</div>
+      <div>
+        <div class="stat-value">{{ customerCount }}</div>
+        <div class="stat-label">Total Customers</div>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Quick Actions</span></div>
+      <div class="card-body">
+        <div class="quick-actions">
+          <a routerLink="/customers/add" class="action-item">
+            <span class="action-icon">➕</span><span>Add Customer</span>
+          </a>
+          <a routerLink="/customers" class="action-item">
+            <span class="action-icon">👥</span><span>View Customers</span>
+          </a>
+          <a routerLink="/loans" class="action-item">
+            <span class="action-icon">🏛️</span><span>Loan Reviews</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ═══ MANAGER DASHBOARD ══════════════════════════════════════════════════════ -->
+@if (role === 'manager') {
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">👤</div>
+      <div>
+        <div class="stat-value">{{ customerCount }}</div>
+        <div class="stat-label">Total Customers</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">🏷️</div>
+      <div>
+        <div class="stat-value">{{ employeeCount }}</div>
+        <div class="stat-label">Bank Employees</div>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Quick Actions</span></div>
+      <div class="card-body">
+        <div class="quick-actions">
+          <a routerLink="/employees/add" class="action-item">
+            <span class="action-icon">👤</span><span>Add Employee</span>
+          </a>
+          <a routerLink="/employees" class="action-item">
+            <span class="action-icon">🏷️</span><span>View Employees</span>
+          </a>
+          <a routerLink="/customers" class="action-item">
+            <span class="action-icon">👥</span><span>View Customers</span>
+          </a>
+          <a routerLink="/loans" class="action-item">
+            <span class="action-icon">🏛️</span><span>Loan Reviews</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+}

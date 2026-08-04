@@ -1,0 +1,264 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ isEdit ? 'Edit Customer' : 'Register New Customer' }}</h1>
+    <p class="page-subtitle">{{ isEdit ? 'Update the customer details below' : 'Fill in the form to register a new bank customer' }}</p>
+  </div>
+  <a routerLink="/customers" class="btn btn-secondary">← Back to Customers</a>
+</div>
+
+@if (error) { <div class="alert alert-danger">{{ error }}</div> }
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">{{ isEdit ? 'Customer Information' : 'New Customer Registration' }}</span>
+  </div>
+  <div class="card-body">
+
+    <!-- ═══ CREATE FORM ═══════════════════════════════════════════════════════ -->
+    @if (!isEdit) {
+      <form [formGroup]="createForm" (ngSubmit)="submit()" novalidate>
+
+        <!-- Row 1: SSN ID -->
+        <div class="form-group">
+          <label class="form-label" for="ssn-id">SSN ID <span class="required">*</span></label>
+          <input id="ssn-id" type="text" class="form-control"
+                 [class.is-invalid]="createForm.controls['ssnId'].invalid && createForm.controls['ssnId'].touched"
+                 formControlName="ssnId" placeholder="e.g. SSN-001">
+          @if (createForm.controls['ssnId'].invalid && createForm.controls['ssnId'].touched) {
+            <span class="form-error">SSN ID is required.</span>
+          }
+        </div>
+
+        <!-- Row 2: First + Last Name -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cust-first">First Name <span class="required">*</span></label>
+            <input id="cust-first" type="text" class="form-control"
+                   [class.is-invalid]="createForm.controls['firstName'].invalid && createForm.controls['firstName'].touched"
+                   formControlName="firstName" placeholder="First Name">
+            @if (createForm.controls['firstName'].invalid && createForm.controls['firstName'].touched) {
+              <span class="form-error">First name is required (min 2 chars).</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-last">Last Name <span class="required">*</span></label>
+            <input id="cust-last" type="text" class="form-control"
+                   [class.is-invalid]="createForm.controls['lastName'].invalid && createForm.controls['lastName'].touched"
+                   formControlName="lastName" placeholder="Last Name">
+            @if (createForm.controls['lastName'].invalid && createForm.controls['lastName'].touched) {
+              <span class="form-error">Last name is required (min 2 chars).</span>
+            }
+          </div>
+        </div>
+
+        <!-- Row 3: Email + DOB -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cust-email">Email <span class="required">*</span></label>
+            <input id="cust-email" type="email" class="form-control"
+                   [class.is-invalid]="createForm.controls['email'].invalid && createForm.controls['email'].touched"
+                   formControlName="email" placeholder="customer@email.com">
+            @if (createForm.controls['email'].invalid && createForm.controls['email'].touched) {
+              <span class="form-error">A valid email is required.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-dob">Date of Birth <span class="required">*</span></label>
+            <input id="cust-dob" type="date" class="form-control"
+                   [class.is-invalid]="createForm.controls['dateOfBirth'].invalid && createForm.controls['dateOfBirth'].touched"
+                   formControlName="dateOfBirth">
+            @if (createForm.controls['dateOfBirth'].invalid && createForm.controls['dateOfBirth'].touched) {
+              <span class="form-error">Date of Birth is required.</span>
+            }
+          </div>
+        </div>
+
+        <!-- Row 4: Password -->
+        <div class="form-group">
+          <label class="form-label" for="cust-pwd">Password <span class="required">*</span></label>
+          <input id="cust-pwd" type="password" class="form-control"
+                 [class.is-invalid]="createForm.controls['password'].invalid && createForm.controls['password'].touched"
+                 formControlName="password" placeholder="Min 10 chars with upper, lower, digit & special char">
+          @if (createForm.controls['password'].invalid && createForm.controls['password'].touched) {
+            <span class="form-error">Password must be ≥10 chars with uppercase, lowercase, digit & special character.</span>
+          }
+        </div>
+
+        <!-- Row 5: Address + Phone -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cust-address">Address <span class="required">*</span></label>
+            <input id="cust-address" type="text" class="form-control"
+                   [class.is-invalid]="createForm.controls['address'].invalid && createForm.controls['address'].touched"
+                   formControlName="address" placeholder="Full address">
+            @if (createForm.controls['address'].invalid && createForm.controls['address'].touched) {
+              <span class="form-error">Address is required (min 5 chars).</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-phone">Phone Number <span class="required">*</span></label>
+            <input id="cust-phone" type="tel" class="form-control"
+                   [class.is-invalid]="createForm.controls['phoneNumber'].invalid && createForm.controls['phoneNumber'].touched"
+                   formControlName="phoneNumber" placeholder="10-digit number" maxlength="10">
+            @if (createForm.controls['phoneNumber'].invalid && createForm.controls['phoneNumber'].touched) {
+              <span class="form-error">Phone must be exactly 10 digits.</span>
+            }
+          </div>
+        </div>
+
+        <!-- Row 6: Aadhar + PAN -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="aadhar">Aadhar No. <span class="required">*</span></label>
+            <input id="aadhar" type="text" class="form-control"
+                   [class.is-invalid]="createForm.controls['aadharNumber'].invalid && createForm.controls['aadharNumber'].touched"
+                   formControlName="aadharNumber" placeholder="12-digit Aadhar number" maxlength="12">
+            @if (createForm.controls['aadharNumber'].invalid && createForm.controls['aadharNumber'].touched) {
+              <span class="form-error">Aadhar No. must be 12 digits.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pan">PAN No. <span class="required">*</span></label>
+            <input id="pan" type="text" class="form-control"
+                   [class.is-invalid]="createForm.controls['panNumber'].invalid && createForm.controls['panNumber'].touched"
+                   formControlName="panNumber" placeholder="e.g. ABCDE1234F" maxlength="10"
+                   style="text-transform: uppercase;">
+            @if (createForm.controls['panNumber'].invalid && createForm.controls['panNumber'].touched) {
+              <span class="form-error">PAN must be in format ABCDE1234F.</span>
+            }
+          </div>
+        </div>
+
+        <!-- Row 7: Account Type + Status + Opening Balance -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="acc-type">Account Type <span class="required">*</span></label>
+            <select id="acc-type" class="form-control"
+                    [class.is-invalid]="createForm.controls['accountType'].invalid && createForm.controls['accountType'].touched"
+                    formControlName="accountType">
+              <option value="">Select account type</option>
+              <option *ngFor="let t of accountTypes" [value]="t">{{ t }}</option>
+            </select>
+            @if (createForm.controls['accountType'].invalid && createForm.controls['accountType'].touched) {
+              <span class="form-error">Account type is required.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="acc-status">Account Status <span class="required">*</span></label>
+            <select id="acc-status" class="form-control"
+                    [class.is-invalid]="createForm.controls['accountStatus'].invalid && createForm.controls['accountStatus'].touched"
+                    formControlName="accountStatus">
+              <option value="">Select status</option>
+              <option *ngFor="let s of accountStatuses" [value]="s">{{ s }}</option>
+            </select>
+            @if (createForm.controls['accountStatus'].invalid && createForm.controls['accountStatus'].touched) {
+              <span class="form-error">Account status is required.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="opening-bal">Opening Balance (₹) <span class="required">*</span></label>
+          <input id="opening-bal" type="number" class="form-control" min="0"
+                 [class.is-invalid]="createForm.controls['openingBalance'].invalid && createForm.controls['openingBalance'].touched"
+                 formControlName="openingBalance" placeholder="0.00">
+          @if (createForm.controls['openingBalance'].invalid && createForm.controls['openingBalance'].touched) {
+            <span class="form-error">Opening balance must be ≥ 0.</span>
+          }
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <a routerLink="/customers" class="btn btn-secondary">Cancel</a>
+          <button id="customer-form-submit" type="submit" class="btn btn-primary" [disabled]="loading">
+            @if (loading) { Registering… } @else { Register Customer }
+          </button>
+        </div>
+      </form>
+    }
+
+    <!-- ═══ EDIT FORM ═════════════════════════════════════════════════════════ -->
+    @if (isEdit) {
+      <form [formGroup]="editForm" (ngSubmit)="submit()" novalidate>
+
+        <!-- Row 1: First + Last Name -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-first">First Name <span class="required">*</span></label>
+            <input id="edit-first" type="text" class="form-control"
+                   [class.is-invalid]="editForm.controls['firstName'].invalid && editForm.controls['firstName'].touched"
+                   formControlName="firstName" placeholder="First Name">
+            @if (editForm.controls['firstName'].invalid && editForm.controls['firstName'].touched) {
+              <span class="form-error">First name is required.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-last">Last Name <span class="required">*</span></label>
+            <input id="edit-last" type="text" class="form-control"
+                   [class.is-invalid]="editForm.controls['lastName'].invalid && editForm.controls['lastName'].touched"
+                   formControlName="lastName" placeholder="Last Name">
+            @if (editForm.controls['lastName'].invalid && editForm.controls['lastName'].touched) {
+              <span class="form-error">Last name is required.</span>
+            }
+          </div>
+        </div>
+
+        <!-- Row 2: Email + Phone -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-email">Email <span class="required">*</span></label>
+            <input id="edit-email" type="email" class="form-control"
+                   [class.is-invalid]="editForm.controls['email'].invalid && editForm.controls['email'].touched"
+                   formControlName="email" placeholder="customer@email.com">
+            @if (editForm.controls['email'].invalid && editForm.controls['email'].touched) {
+              <span class="form-error">A valid email is required.</span>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-phone">Phone Number <span class="required">*</span></label>
+            <input id="edit-phone" type="tel" class="form-control"
+                   [class.is-invalid]="editForm.controls['phoneNumber'].invalid && editForm.controls['phoneNumber'].touched"
+                   formControlName="phoneNumber" placeholder="10-digit number" maxlength="10">
+            @if (editForm.controls['phoneNumber'].invalid && editForm.controls['phoneNumber'].touched) {
+              <span class="form-error">Phone must be exactly 10 digits.</span>
+            }
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+          <label class="form-label" for="edit-address">Address <span class="required">*</span></label>
+          <input id="edit-address" type="text" class="form-control"
+                 [class.is-invalid]="editForm.controls['address'].invalid && editForm.controls['address'].touched"
+                 formControlName="address" placeholder="Full address">
+          @if (editForm.controls['address'].invalid && editForm.controls['address'].touched) {
+            <span class="form-error">Address is required.</span>
+          }
+        </div>
+
+        <!-- Account Status -->
+        <div class="form-group">
+          <label class="form-label" for="edit-acc-status">Account Status <span class="required">*</span></label>
+          <select id="edit-acc-status" class="form-control"
+                  [class.is-invalid]="editForm.controls['accountStatus'].invalid && editForm.controls['accountStatus'].touched"
+                  formControlName="accountStatus">
+            <option value="">Select status</option>
+            <option *ngFor="let s of accountStatuses" [value]="s">{{ s }}</option>
+          </select>
+          @if (editForm.controls['accountStatus'].invalid && editForm.controls['accountStatus'].touched) {
+            <span class="form-error">Account status is required.</span>
+          }
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <a routerLink="/customers" class="btn btn-secondary">Cancel</a>
+          <button id="customer-form-submit" type="submit" class="btn btn-primary" [disabled]="loading">
+            @if (loading) { Updating… } @else { Update Customer }
+          </button>
+        </div>
+      </form>
+    }
+
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <h1 class="topbar-title">{{ getPageTitle() }}</h1>
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-date">{{ today | date:'dd MMM yyyy, hh:mm a' }}</span>
+    <div class="topbar-user">
+      <span class="avatar">{{ auth.getUsername()?.charAt(0)?.toUpperCase() ?? 'U' }}</span>
+      <span class="user-label">{{ auth.getUsername() ?? 'User' }} <small>({{ auth.getRole() }})</small></span>
+    </div>
+  </div>
+</header>

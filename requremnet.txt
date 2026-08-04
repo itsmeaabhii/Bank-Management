@@ -1,0 +1,39 @@
+Feature	Benefit(s)
+Website Registration-UI	Offers Bank Employee to register themselves for Secure login and access admin features
+Website Login-UI	Offers secure system login for the bank employees
+Customer Management-UI	Facility for bank employees to efficiently manage Customer data Including personal information, account Details , update customer details
+Transaction processing-UI	Facility for bank employees to efficiently view transaction details, deductions and charges
+Website Login	Offers secure system login to Bank Customers
+Menu Option	All options for actions to be taken can be seen here
+Manage Bank Account Details	Create, Display, Delete, Update Records
+Manage Bank Account Information	Add Details(Customer SSN Id,First Name,Last Name,Email,password) of new account taken from user
+Bank Manager Register(Servlet)	US001	As a Bank Manager, I should be able to Register the Customers in the database.The below attributes are required to be handled by the application.
+
+-SNN ID
+-First Name
+-Last Name
+-Email
+-Age / Date Of Birth
+-Bank Account No
+-Addhar No
+-Pan No
+Bank Manager View(Servlet)	US002	As a Bank Manager, I should be able to view all the Customer that I have registered in the database .
+Bank Manager Update(Servlet)	US003	As a Bank Manager, I should be able to Update the details of the Customers created.
+Bank Manager Delete(Servlet)	US004	As a Bank Manager, I should be able to delete the Customers from the list of customers created .
+Bank Manager Register(Servlet)	US005	As a Bank Manager, I should be able to Register the Bank Employees in the database.The below attributes are required to be handled by the application.
+
+-Employee ID
+-First Name
+-Last Name
+-Email
+-Age / Date Of Birth
+-Department
+-Address
+Bank Manager View(Servlet)	US006	As a Bank Manager, I should be able to view all the Customer that I have registered in the database .
+Bank Manager Update(Servlet)	US007	As a Bank Manager, I should be able to Update the details of the Customers created
+Bank Manager Delete(Servlet)	US008	As a Bank Manager, I should be able to delete the Customers from the list of customers .
+Website Registration-UI	Offers Bank Employee to register themselves for Secure login and access admin features
+Website Login-UI	Offers secure system login for the bank employees
+Customer Management-UI	Facility for bank employees to efficiently manage Customer data Including personal information, account Details , update customer details
+Transaction processing-UI	Facility for bank employees to efficiently view transaction details, deductions and charges
+	

@@ -1,0 +1,19 @@
+# Operating System / IDE files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.idea/
+.vscode/
+
+# Build outputs
+node_modules/
+dist/
+target/
+.angular/
+jdk-temp/
+*.log
+
+# Environment / local databases
+data/
+*.h2.db

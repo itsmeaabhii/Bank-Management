@@ -1,0 +1,67 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ isEdit ? 'Edit Employee' : 'Add New Employee' }}</h1>
+    <p class="page-subtitle">{{ isEdit ? 'Update employee credentials below' : 'Create a new employee account with login credentials' }}</p>
+  </div>
+  <a routerLink="/employees" class="btn btn-secondary">← Back to Employees</a>
+</div>
+
+@if (error) { <div class="alert alert-danger">{{ error }}</div> }
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">{{ isEdit ? 'Employee Credentials' : 'New Employee Account' }}</span>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+      <!-- Username -->
+      <div class="form-group">
+        <label class="form-label" for="emp-username">Username <span class="required">*</span></label>
+        <input id="emp-username" type="text" class="form-control"
+               [class.is-invalid]="f['username'].invalid && f['username'].touched"
+               formControlName="username"
+               placeholder="Min 8 alphanumeric characters">
+        @if (f['username'].invalid && f['username'].touched) {
+          <span class="form-error">
+            @if (f['username'].errors?.['required']) { Username is required. }
+            @else { Username must be at least 8 alphanumeric characters. }
+          </span>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label class="form-label" for="emp-password">
+          Password {{ isEdit ? '(leave blank to keep current)' : '' }} <span class="required">*</span>
+        </label>
+        <input id="emp-password" type="password" class="form-control"
+               [class.is-invalid]="f['password'].invalid && f['password'].touched"
+               formControlName="password"
+               placeholder="Min 10 chars with upper, lower, digit & special char">
+        @if (f['password'].invalid && f['password'].touched) {
+          <span class="form-error">
+            @if (f['password'].errors?.['required']) { Password is required. }
+            @else { Password must be ≥10 chars with uppercase, lowercase, digit & special character. }
+          </span>
+        }
+        <small class="form-hint">
+          Must contain: uppercase, lowercase, digit, and special character (min 10 chars).
+        </small>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <a routerLink="/employees" class="btn btn-secondary">Cancel</a>
+        <button id="employee-form-submit" type="submit" class="btn btn-primary" [disabled]="loading">
+          @if (loading) {
+            @if (isEdit) { Updating… } @else { Creating… }
+          } @else {
+            @if (isEdit) { Update Employee } @else { Create Employee }
+          }
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

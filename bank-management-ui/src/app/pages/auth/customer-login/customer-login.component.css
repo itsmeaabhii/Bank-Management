@@ -1,0 +1,36 @@
+.auth-page {
+  display: flex;
+  min-height: 100vh;
+}
+.auth-banner {
+  flex: 1;
+  background: linear-gradient(160deg, #122b44 0%, #1a3c5e 50%, #2a5280 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+.banner-content { color: #fff; max-width: 380px; }
+.bank-logo { font-size: 52px; margin-bottom: 16px; }
+.banner-content h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.banner-content p  { font-size: 15px; color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+.banner-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.banner-features li { font-size: 14px; color: rgba(255,255,255,0.85); }
+.auth-form-section {
+  width: 440px;
+  min-width: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  background: #f5f7fa;
+}
+.auth-card { width: 100%; }
+.auth-header { margin-bottom: 24px; }
+.auth-title  { font-size: 22px; font-weight: 700; color: var(--text-dark); }
+.auth-subtitle { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; }
+@media (max-width: 768px) {
+  .auth-page { flex-direction: column; }
+  .auth-banner { padding: 32px 24px; }
+  .auth-form-section { width: 100%; min-width: unset; padding: 32px 24px; }
+}

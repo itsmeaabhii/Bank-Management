@@ -1,0 +1,98 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">My Transaction History</h1>
+    <p class="page-subtitle">View your account transaction records</p>
+  </div>
+</div>
+
+@if (error) { <div class="alert alert-danger">{{ error }}</div> }
+
+<!-- Summary Row -->
+<div class="txn-summary">
+  <div class="summary-card">
+    <span class="summary-label">Total Transaction Volume</span>
+    <span class="summary-value">{{ totalAmount | currency:'INR':'symbol':'1.2-2' }}</span>
+  </div>
+  <div class="summary-card">
+    <span class="summary-label">Latest Balance</span>
+    <span class="summary-value">{{ latestBalance | currency:'INR':'symbol':'1.2-2' }}</span>
+  </div>
+  <div class="summary-card">
+    <span class="summary-label">Showing Records</span>
+    <span class="summary-value">{{ filtered.length }}</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Transaction Records</span>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input class="form-control" id="txn-search" type="text"
+             placeholder="Search description, account, type…"
+             [value]="searchTerm"
+             (input)="search($any($event.target).value)">
+    </div>
+    <select class="form-control filter-select" id="txn-type-filter"
+            (change)="setType($any($event.target).value)">
+      <option value="">All Types</option>
+      <option value="DEPOSIT">Deposit</option>
+      <option value="WITHDRAWAL">Withdrawal</option>
+      <option value="TRANSFER_IN">Transfer In</option>
+      <option value="TRANSFER_OUT">Transfer Out</option>
+      <option value="LOAN_DISBURSEMENT">Loan Disbursement</option>
+      <option value="LOAN_REPAYMENT">Loan Repayment</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    @if (loading) {
+      <div class="spinner">Loading transactions…</div>
+    } @else if (filtered.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">💳</div>
+        <p>No transactions found.</p>
+      </div>
+    } @else {
+      <table class="data-table" id="transactions-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Balance After</th>
+            <th>Description</th>
+            <th>Related Account</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (txn of filtered; track txn.id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>
+                <span class="badge" [ngClass]="typeClass(txn.transactionType)">
+                  {{ txn.transactionType | titlecase }}
+                </span>
+              </td>
+              <td>
+                <span [class.text-success]="txn.transactionType === 'DEPOSIT' || txn.transactionType === 'TRANSFER_IN' || txn.transactionType === 'LOAN_DISBURSEMENT'"
+                      [class.text-danger]="txn.transactionType === 'WITHDRAWAL' || txn.transactionType === 'TRANSFER_OUT'">
+                  {{ txn.amount | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </td>
+              <td><strong>{{ txn.balanceAfter | currency:'INR':'symbol':'1.2-2' }}</strong></td>
+              <td>{{ txn.description ?? '—' }}</td>
+              <td class="monospace">{{ txn.relatedAccountNumber ?? '—' }}</td>
+              <td>{{ txn.transactionDate | date:'dd MMM yyyy, HH:mm' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

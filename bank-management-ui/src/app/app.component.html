@@ -1,0 +1,13 @@
+@if (auth.isLoggedIn()) {
+  <div class="app-shell">
+    <app-sidebar></app-sidebar>
+    <div class="main-content">
+      <app-navbar></app-navbar>
+      <main class="page-content">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+} @else {
+  <router-outlet></router-outlet>
+}

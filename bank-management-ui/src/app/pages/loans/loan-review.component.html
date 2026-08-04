@@ -1,0 +1,130 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Loan Review</h1>
+    <p class="page-subtitle">Review, approve or reject customer loan applications</p>
+  </div>
+</div>
+
+@if (successMsg) { <div class="alert alert-success">{{ successMsg }}</div> }
+@if (error)      { <div class="alert alert-danger">{{ error }}</div> }
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+  @for (s of statuses; track s) {
+    <button class="btn" [class.btn-primary]="filterStatus === s" [class.btn-secondary]="filterStatus !== s"
+            (click)="setFilter(s)">
+      {{ s || 'All' }}
+    </button>
+  }
+</div>
+
+<!-- Approve / Reject Modal -->
+@if (actionLoan && actionType) {
+  <div class="modal-overlay" (click)="closeAction()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ actionType === 'approve' ? '✅ Approve Loan' : '❌ Reject Loan' }} #{{ actionLoan.id }}</h2>
+        <button class="modal-close" (click)="closeAction()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Customer:</strong> {{ actionLoan.customerName }}</p>
+        <p><strong>Amount:</strong> {{ actionLoan.principalAmount | currency:'INR':'symbol':'1.2-2' }}</p>
+        <p><strong>Type:</strong> {{ actionLoan.loanType }} | <strong>Tenure:</strong> {{ actionLoan.tenureMonths }} months</p>
+
+        @if (actionError) { <div class="alert alert-danger">{{ actionError }}</div> }
+
+        @if (actionType === 'approve') {
+          <form [formGroup]="approveForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="interest-rate">Interest Rate (%) <span class="required">*</span></label>
+              <input id="interest-rate" type="number" class="form-control" step="0.1" min="0.1" max="50"
+                     formControlName="interestRate" placeholder="e.g. 8.5">
+              @if (approveForm.controls['interestRate'].invalid && approveForm.controls['interestRate'].touched) {
+                <span class="form-error">Interest rate must be between 0.1% and 50%.</span>
+              }
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="remarks">Remarks</label>
+              <input id="remarks" type="text" class="form-control" formControlName="remarks" placeholder="Optional remarks">
+            </div>
+          </form>
+        }
+
+        @if (actionType === 'reject') {
+          <form [formGroup]="rejectForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="reject-reason">Rejection Reason <span class="required">*</span></label>
+              <input id="reject-reason" type="text" class="form-control"
+                     formControlName="rejectionReason" placeholder="Provide reason for rejection">
+              @if (rejectForm.controls['rejectionReason'].invalid && rejectForm.controls['rejectionReason'].touched) {
+                <span class="form-error">Rejection reason is required.</span>
+              }
+            </div>
+          </form>
+        }
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeAction()">Cancel</button>
+        <button class="btn" [class.btn-success]="actionType === 'approve'" [class.btn-danger]="actionType === 'reject'"
+                (click)="confirm()" [disabled]="actionLoading">
+          @if (actionLoading) { Processing… }
+          @else if (actionType === 'approve') { Confirm Approval }
+          @else { Confirm Rejection }
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Loans Table -->
+<div class="card">
+  <div class="card-header"><span class="card-title">Loan Applications ({{ loans.length }})</span></div>
+  <div class="table-wrapper">
+    @if (loading) {
+      <div class="spinner">Loading…</div>
+    } @else if (loans.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No loan applications found.</p>
+      </div>
+    } @else {
+      <table class="data-table" id="loans-review-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Tenure</th>
+            <th>Status</th>
+            <th>Applied</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (loan of loans; track loan.id; let i = $index) {
+            <tr>
+              <td>#{{ loan.id }}</td>
+              <td>{{ loan.customerName }}</td>
+              <td><span class="badge badge-info">{{ loan.loanType }}</span></td>
+              <td>{{ loan.principalAmount | currency:'INR':'symbol':'1.2-2' }}</td>
+              <td>{{ loan.tenureMonths }}m</td>
+              <td><span class="badge" [ngClass]="statusClass(loan.status)">{{ loan.status }}</span></td>
+              <td>{{ loan.appliedDate | date:'dd MMM yyyy' }}</td>
+              <td>
+                @if (loan.status === 'PENDING') {
+                  <div class="table-actions">
+                    <button class="btn btn-success btn-sm" (click)="openAction(loan, 'approve')">✅ Approve</button>
+                    <button class="btn btn-danger btn-sm"  (click)="openAction(loan, 'reject')">❌ Reject</button>
+                  </div>
+                } @else {
+                  <span class="text-muted">{{ loan.decidedByUsername ?? '—' }}</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>
