@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Observable, map } from 'rxjs';
+import { Observable, map, of, catchError } from 'rxjs';
 import { ApiResponse } from '../models/api-response.model';
 
 export interface EmployeeLoginRequest {
@@ -50,6 +50,28 @@ export class AuthService {
     return this.http
       .post<ApiResponse<LoginData>>(`${this.BASE}/manager/login`, req)
       .pipe(map(res => { this.saveSession(res.data, 'manager'); return res.data; }));
+  }
+
+  verifyPassword(password: string): Observable<boolean> {
+    const role = this.getRole();
+    const username = this.getUsername();
+    if (!username) return of(false);
+
+    let url = `${this.BASE}/employee/login`;
+    let body: any = { username, password };
+
+    if (role === 'customer') {
+      url = `${this.BASE}/customer/login`;
+      body = { email: username, password };
+    } else if (role === 'manager') {
+      url = `${this.BASE}/manager/login`;
+      body = { username, password };
+    }
+
+    return this.http.post<ApiResponse<LoginData>>(url, body).pipe(
+      map(res => !!res && !!res.data && !!res.data.token),
+      catchError(() => of(false))
+    );
   }
 
   private saveSession(data: LoginData, roleLabel: string): void {

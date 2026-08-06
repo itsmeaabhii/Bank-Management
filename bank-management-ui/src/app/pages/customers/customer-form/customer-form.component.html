@@ -37,7 +37,12 @@
                    [class.is-invalid]="createForm.controls['firstName'].invalid && createForm.controls['firstName'].touched"
                    formControlName="firstName" placeholder="First Name">
             @if (createForm.controls['firstName'].invalid && createForm.controls['firstName'].touched) {
-              <span class="form-error">First name is required (min 2 chars).</span>
+              <span class="form-error">
+                @if (createForm.controls['firstName'].errors?.['required']) { First name is required. }
+                @else if (createForm.controls['firstName'].errors?.['minlength']) { First name must be at least 2 characters. }
+                @else if (createForm.controls['firstName'].errors?.['containsNumbers']) { First name must contain only alphabets (no numbers allowed). }
+                @else { First name must contain valid letters only. }
+              </span>
             }
           </div>
           <div class="form-group">
@@ -46,7 +51,12 @@
                    [class.is-invalid]="createForm.controls['lastName'].invalid && createForm.controls['lastName'].touched"
                    formControlName="lastName" placeholder="Last Name">
             @if (createForm.controls['lastName'].invalid && createForm.controls['lastName'].touched) {
-              <span class="form-error">Last name is required (min 2 chars).</span>
+              <span class="form-error">
+                @if (createForm.controls['lastName'].errors?.['required']) { Last name is required. }
+                @else if (createForm.controls['lastName'].errors?.['minlength']) { Last name must be at least 2 characters. }
+                @else if (createForm.controls['lastName'].errors?.['containsNumbers']) { Last name must contain only alphabets (no numbers allowed). }
+                @else { Last name must contain valid letters only. }
+              </span>
             }
           </div>
         </div>
@@ -68,7 +78,10 @@
                    [class.is-invalid]="createForm.controls['dateOfBirth'].invalid && createForm.controls['dateOfBirth'].touched"
                    formControlName="dateOfBirth">
             @if (createForm.controls['dateOfBirth'].invalid && createForm.controls['dateOfBirth'].touched) {
-              <span class="form-error">Date of Birth is required.</span>
+              <span class="form-error">
+                @if (createForm.controls['dateOfBirth'].errors?.['required']) { Date of Birth is required. }
+                @else if (createForm.controls['dateOfBirth'].errors?.['futureDate']) { Date of Birth cannot be in the future. }
+              </span>
             }
           </div>
         </div>
@@ -80,7 +93,7 @@
                  [class.is-invalid]="createForm.controls['password'].invalid && createForm.controls['password'].touched"
                  formControlName="password" placeholder="Min 10 chars with upper, lower, digit & special char">
           @if (createForm.controls['password'].invalid && createForm.controls['password'].touched) {
-            <span class="form-error">Password must be ≥10 chars with uppercase, lowercase, digit & special character.</span>
+            <span class="form-error">Password must be at least 10 characters long with uppercase, lowercase, digit & special character.</span>
           }
         </div>
 
@@ -101,7 +114,12 @@
                    [class.is-invalid]="createForm.controls['phoneNumber'].invalid && createForm.controls['phoneNumber'].touched"
                    formControlName="phoneNumber" placeholder="10-digit number" maxlength="10">
             @if (createForm.controls['phoneNumber'].invalid && createForm.controls['phoneNumber'].touched) {
-              <span class="form-error">Phone must be exactly 10 digits.</span>
+              <span class="form-error">
+                @if (createForm.controls['phoneNumber'].errors?.['required']) { Phone number is required. }
+                @else if (createForm.controls['phoneNumber'].errors?.['nonNumericPhone']) { Phone number must contain only numeric digits. }
+                @else if (createForm.controls['phoneNumber'].errors?.['invalidPhoneLength']) { Phone number must be exactly 10 digits. }
+                @else { Invalid phone number format. }
+              </span>
             }
           </div>
         </div>
@@ -114,7 +132,12 @@
                    [class.is-invalid]="createForm.controls['aadharNumber'].invalid && createForm.controls['aadharNumber'].touched"
                    formControlName="aadharNumber" placeholder="12-digit Aadhar number" maxlength="12">
             @if (createForm.controls['aadharNumber'].invalid && createForm.controls['aadharNumber'].touched) {
-              <span class="form-error">Aadhar No. must be 12 digits.</span>
+              <span class="form-error">
+                @if (createForm.controls['aadharNumber'].errors?.['required']) { Aadhar number is required. }
+                @else if (createForm.controls['aadharNumber'].errors?.['nonNumericAadhaar']) { Aadhar must contain only numbers. }
+                @else if (createForm.controls['aadharNumber'].errors?.['invalidAadhaarLength']) { Aadhar number must be exactly 12 digits. }
+                @else { Aadhar No. must be 12 numeric digits. }
+              </span>
             }
           </div>
           <div class="form-group">
@@ -124,7 +147,10 @@
                    formControlName="panNumber" placeholder="e.g. ABCDE1234F" maxlength="10"
                    style="text-transform: uppercase;">
             @if (createForm.controls['panNumber'].invalid && createForm.controls['panNumber'].touched) {
-              <span class="form-error">PAN must be in format ABCDE1234F.</span>
+              <span class="form-error">
+                @if (createForm.controls['panNumber'].errors?.['required']) { PAN number is required. }
+                @else { PAN must follow standard format (5 letters, 4 digits, 1 letter e.g., ABCDE1234F). }
+              </span>
             }
           </div>
         </div>
@@ -189,7 +215,12 @@
                    [class.is-invalid]="editForm.controls['firstName'].invalid && editForm.controls['firstName'].touched"
                    formControlName="firstName" placeholder="First Name">
             @if (editForm.controls['firstName'].invalid && editForm.controls['firstName'].touched) {
-              <span class="form-error">First name is required.</span>
+              <span class="form-error">
+                @if (editForm.controls['firstName'].errors?.['required']) { First name is required. }
+                @else if (editForm.controls['firstName'].errors?.['minlength']) { First name must be at least 2 characters. }
+                @else if (editForm.controls['firstName'].errors?.['containsNumbers']) { First name must contain only alphabets (no numbers allowed). }
+                @else { First name must contain valid letters only. }
+              </span>
             }
           </div>
           <div class="form-group">
@@ -198,7 +229,12 @@
                    [class.is-invalid]="editForm.controls['lastName'].invalid && editForm.controls['lastName'].touched"
                    formControlName="lastName" placeholder="Last Name">
             @if (editForm.controls['lastName'].invalid && editForm.controls['lastName'].touched) {
-              <span class="form-error">Last name is required.</span>
+              <span class="form-error">
+                @if (editForm.controls['lastName'].errors?.['required']) { Last name is required. }
+                @else if (editForm.controls['lastName'].errors?.['minlength']) { Last name must be at least 2 characters. }
+                @else if (editForm.controls['lastName'].errors?.['containsNumbers']) { Last name must contain only alphabets (no numbers allowed). }
+                @else { Last name must contain valid letters only. }
+              </span>
             }
           </div>
         </div>

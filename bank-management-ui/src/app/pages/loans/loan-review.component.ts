@@ -72,6 +72,11 @@ export class LoanReviewComponent implements OnInit {
     this.actionError = '';
 
     if (this.actionType === 'approve') {
+      if (this.actionLoan.principalAmount > 2000000) {
+        this.actionError = 'Cannot approve loan: Amount exceeds maximum allowable limit of ₹20,000,000 (20 Lakhs).';
+        this.actionLoading = false;
+        return;
+      }
       if (this.approveForm.invalid) { this.approveForm.markAllAsTouched(); this.actionLoading = false; return; }
       this.loanSvc.approveLoan(this.actionLoan.id!, this.approveForm.value as any).subscribe({
         next: () => {

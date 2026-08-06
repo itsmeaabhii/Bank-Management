@@ -3,6 +3,7 @@ import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { LoanService } from '../../core/services/loan.service';
 import { Loan, LoanType } from '../../core/models/loan.model';
 import { CurrencyPipe, DatePipe, NgClass } from '@angular/common';
+import { CustomValidators } from '../../core/validators/custom-validators';
 
 @Component({
   selector: 'app-my-loans',
@@ -27,7 +28,7 @@ export class MyLoansComponent implements OnInit {
 
   applyForm = this.fb.group({
     loanType:        ['HOME' as LoanType, Validators.required],
-    principalAmount: [null as number | null, [Validators.required, Validators.min(1000)]],
+    principalAmount: [null as number | null, [Validators.required, Validators.min(1000), CustomValidators.maxLoanAmount(2000000)]],
     tenureMonths:    [null as number | null, [Validators.required, Validators.min(3), Validators.max(360)]],
     purpose:         ['']
   });

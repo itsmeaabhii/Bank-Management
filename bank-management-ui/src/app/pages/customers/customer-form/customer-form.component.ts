@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CustomerService } from '../../../core/services/customer.service';
 import { AccountType, AccountStatus } from '../../../core/models/customer.model';
 import { NgFor } from '@angular/common';
+import { CustomValidators } from '../../../core/validators/custom-validators';
 
 @Component({
   selector: 'app-customer-form',
@@ -29,16 +30,16 @@ export class CustomerFormComponent implements OnInit {
   /** Full create form — all required fields for CustomerCreateRequest */
   createForm = this.fb.group({
     ssnId:          ['', Validators.required],
-    firstName:      ['', [Validators.required, Validators.minLength(2)]],
-    lastName:       ['', [Validators.required, Validators.minLength(2)]],
+    firstName:      ['', [Validators.required, Validators.minLength(2), CustomValidators.name()]],
+    lastName:       ['', [Validators.required, Validators.minLength(2), CustomValidators.name()]],
     email:          ['', [Validators.required, Validators.email]],
     password:       ['', [Validators.required, Validators.minLength(10),
                           Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>_\-]).{10,}$/)]],
-    dateOfBirth:    ['', Validators.required],
+    dateOfBirth:    ['', [Validators.required, CustomValidators.noFutureDate()]],
     address:        ['', [Validators.required, Validators.minLength(5)]],
-    phoneNumber:    ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
-    aadharNumber:   ['', [Validators.required, Validators.pattern(/^\d{12}$/)]],
-    panNumber:      ['', [Validators.required, Validators.pattern(/^[A-Z]{5}\d{4}[A-Z]$/)]],
+    phoneNumber:    ['', [Validators.required, CustomValidators.phone()]],
+    aadharNumber:   ['', [Validators.required, CustomValidators.aadhaar()]],
+    panNumber:      ['', [Validators.required, CustomValidators.pan()]],
     accountType:    ['' as AccountType, Validators.required],
     openingBalance: [0, [Validators.required, Validators.min(0)]],
     accountStatus:  ['' as AccountStatus, Validators.required]
@@ -46,8 +47,8 @@ export class CustomerFormComponent implements OnInit {
 
   /** Sparse update form — only editable fields for CustomerUpdateRequest */
   editForm = this.fb.group({
-    firstName:     ['', [Validators.required, Validators.minLength(2)]],
-    lastName:      ['', [Validators.required, Validators.minLength(2)]],
+    firstName:     ['', [Validators.required, Validators.minLength(2), CustomValidators.name()]],
+    lastName:      ['', [Validators.required, Validators.minLength(2), CustomValidators.name()]],
     email:         ['', [Validators.required, Validators.email]],
     phoneNumber:   ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
     address:       ['', [Validators.required, Validators.minLength(5)]],

@@ -82,7 +82,17 @@ graph TD
   - `employeeLogin(req)` → `POST /api/employee/login`
   - `customerLogin(req)` → `POST /api/customer/login`
   - `managerLogin(req)` → `POST /api/manager/login`
+  - `verifyPassword(password)` → Validates entered password against active role backend login endpoint for payment security verification.
   - Stores JWT token, role label (`customer` \| `employee` \| `manager`), server role (`ROLE_EMPLOYEE`, etc.), username, and userId in `localStorage`. Provides `logout()`.
+
+- **`custom-validators.ts` (`src/app/core/validators/`)**:
+  Reusable reactive form validation rules:
+  - `name()`: Enforces alphabetic characters (blocks numeric digits in First/Last Name).
+  - `noFutureDate()`: Ensures Date of Birth cannot be selected in the future.
+  - `aadhaar()`: Validates exactly 12 numeric digits for Aadhaar Number.
+  - `phone()`: Validates exactly 10 numeric digits for Phone Number.
+  - `pan()`: Validates uppercase alphanumeric format (`ABCDE1234F`).
+  - `maxLoanAmount(2000000)`: Restricts maximum loan application & approval principal to ₹20 Lakhs (₹2,000,000).
 
 - **`customer.service.ts`**:
   Handles customer CRUD operations for employees (`/api/employees/customers`): `getAll()`, `getById()`, `create()`, `update()`, `delete()`, `search(keyword)`.
@@ -117,7 +127,7 @@ graph TD
 
 ---
 
-## 🎨 Layout Components (`src/app/layout/`)
+## 🎨 Layout Components & Mobile Responsiveness (`src/app/layout/` & `styles.css`)
 
 - **`navbar/` (`navbar.component.ts`, `.html`, `.css`)**:
   Top navigation bar displaying current page title, real-time date/time, logged-in username, and role badge.
@@ -126,6 +136,7 @@ graph TD
   - **Customer**: Dashboard, My Account, Transactions, My Loans.
   - **Employee**: Dashboard, Customers, Loan Review.
   - **Manager**: Dashboard, Customers, Employees, Loan Review.
+  - **Mobile Mode (`<= 768px`)**: Automatically transforms into a top horizontal scrollable menu bar so page contents receive 100% full screen width.
 
 ---
 
@@ -145,18 +156,19 @@ Role-aware dashboard page:
 
 ### 3. Customer Management (`pages/customers/`)
 - **`customer-list/`**: Table view of all registered customers with real-time search (name, SSN, email, account), balance formatting, account status badges (`ACTIVE`, `SUSPENDED`), and edit/delete actions.
-- **`customer-form/`**: Reactive form with dual modes:
-  - **Create Mode**: Requires SSN ID, Name, Email, Password (with strict regex), DOB, Address, Phone (10 digits), Aadhar (12 digits), PAN (format `ABCDE1234F`), Account Type, Status, and Opening Balance.
+- **`customer-form/`**: Reactive form with dual modes and granular error labels:
+  - **Create Mode**: Requires SSN ID, Name (strictly alphabetic), Email, Password (with strict regex), DOB (non-future date), Address, Phone (10 numeric digits), Aadhar (12 numeric digits), PAN (format `ABCDE1234F`), Account Type, Status, and Opening Balance.
   - **Edit Mode**: Sparse update form for name, email, phone, address, and status.
 
 ### 4. Employee Management (`pages/employees/`)
 - **`employee-list/`**: Manager-only view listing bank employees with username, role badge, creation date, and action buttons.
 - **`employee-form/`**: Manager-only form for creating or updating employee login credentials (username & password).
 
-### 5. Banking Account Operations (`pages/account/`)
+### 5. Banking Account Operations & Password Confirmation (`pages/account/`)
 Customer account portal featuring:
 - Hero balance card displaying available balance and account number.
-- Quick operation forms for **Deposit**, **Withdrawal** (minimum ₹1,000 constraint), and **Fund Transfer** to another customer account.
+- Quick operation forms for **Deposit**, **Withdrawal**, and **Fund Transfer** to another customer account.
+- **Security Confirmation Modal**: Triggers a password popup modal when initiating Deposit, Withdraw, or Transfer. Calls `authSvc.verifyPassword(password)` to authenticate credentials before processing funds.
 - Embedded recent transactions table with real-time refresh.
 
 ### 6. Transactions Audit (`pages/transactions/`)
@@ -165,23 +177,23 @@ Comprehensive transaction history audit log with:
 - Full search functionality and volume summaries.
 
 ### 7. Loan Management (`pages/loans/`)
-- **`my-loans.component`**: Customer loan panel to view status of existing loans and apply for new loans (Type, Principal Amount, Tenure in months, Purpose).
-- **`loan-review.component`**: Employee & Manager loan review desk with status filtering (`PENDING`, `APPROVED`, `REJECTED`) and an interactive modal to set interest rate or rejection reasons.
+- **`my-loans.component`**: Customer loan panel to view status of existing loans and apply for new loans with a **₹20 Lakhs** max principal validation cap.
+- **`loan-review.component`**: Employee & Manager loan review desk with status filtering (`PENDING`, `APPROVED`, `REJECTED`) and an interactive modal to set interest rate or rejection reasons, blocking approvals exceeding ₹20 Lakhs.
 
 ---
 
 ## 🔄 Complete User Workflow Traces
 
-### Workflow 1: Customer Onboarding & Banking
+### Workflow 1: Customer Onboarding & Banking with Password Confirmation
 1. **Manager** logs in at `/manager/login` (`manager123` / `Manager@12345`).
 2. Manager goes to `/employees/add` and creates a new **Employee** account (`username`, `password`).
 3. **Employee** logs in at `/auth/login` with created credentials.
 4. Employee navigates to `/customers/add` and registers a **Customer** (filling SSN, Aadhar, PAN, initial balance ₹10,000). The backend automatically generates a 12-digit account number.
 5. **Customer** logs in at `/customer/login` using their email and password.
-6. Customer lands on `/dashboard`, views balance, goes to `/account`, and executes a **Deposit**, **Withdrawal**, or **Transfer** to another account.
+6. Customer lands on `/dashboard`, views balance, goes to `/account`, fills Deposit/Transfer amount, clicks submit, types their password in the **Security Confirmation Modal**, and confirms authorization.
 
-### Workflow 2: Loan Application & Approval
-1. **Customer** navigates to `/my-loans` and submits a loan application for ₹25,000 for 12 months. Loan status starts as `PENDING`.
+### Workflow 2: Loan Application & Approval Cap
+1. **Customer** navigates to `/my-loans` and submits a loan application for ₹500,000 for 12 months. Applications exceeding ₹20 Lakhs are blocked with error `"Loan amount cannot exceed ₹20,000,000 (20 Lakhs)"`.
 2. **Employee / Manager** opens `/loans` (Loan Review Desk), views the pending loan application, clicks **Approve**, enters interest rate (e.g. 9.5%), and confirms.
-3. Backend approves the loan, calculates monthly EMI, and disburses ₹25,000 directly into the Customer's bank account.
+3. Backend approves the loan, calculates monthly EMI, and disburses funds directly into the Customer's bank account.
 4. Customer checks `/account` and sees their balance updated along with a `LOAN_DISBURSEMENT` transaction entry.

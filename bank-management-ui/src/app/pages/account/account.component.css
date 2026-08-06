@@ -50,3 +50,27 @@
 .op-card {
   margin-bottom: 16px;
 }
+
+@media (max-width: 768px) {
+  .account-balance-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .balance-card {
+    padding: 20px;
+  }
+  .balance-amount {
+    font-size: 30px;
+  }
+  .op-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .op-btn {
+    flex: 1;
+    min-width: 90px;
+    padding: 10px 8px;
+    font-size: 13px;
+    justify-content: center;
+  }
+}
